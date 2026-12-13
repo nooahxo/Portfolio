@@ -14,38 +14,25 @@
   <meta name="twitter:title" content="Noah Bill">
   <meta name="twitter:description" content="Visual Archiv">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --black: #000;
-      --black-mid: rgba(0, 0, 0, 0.5);
-      --black-light: rgba(0, 0, 0, 0.3);
-    }
-
-    html, body {
-      height: 100%;
-    }
-
-    body {
-      font-family: 'Roboto', sans-serif;
-      background: #fff;
-      color: var(--black);
-      cursor: default;
-    }
-
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap');
+    /* Aaux Next Bold: Webfont-Dateien nach /fonts/ legen, sonst greift Roboto Bold */
+    @font-face{font-family:'Aaux';src:url('/fonts/AauxNext-Bold.woff2') format('woff2'),url('/fonts/AauxNext-Bold.woff') format('woff');font-weight:700;font-display:swap}
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Roboto',sans-serif;background:#000;color:#fff}
+    body{font-family:'Aaux','Roboto',sans-serif;font-weight:700;background:#000;color:#fff;min-height:100vh}
     a{color:inherit;text-decoration:none}
-    header{display:flex;justify-content:space-between;align-items:flex-start;padding:1.5rem 1.75rem;position:relative;z-index:5}
+    header{display:flex;justify-content:space-between;align-items:flex-start;padding:1.5rem 1.75rem;position:fixed;top:0;left:0;right:0;z-index:10;mix-blend-mode:difference;color:#fff}
     .name{font-size:1.1rem;font-weight:500;line-height:1.2;letter-spacing:-.025em}
-    .name span{display:block;color:rgba(255,255,255,.45);font-weight:300}
+    .name span{display:block;color:rgba(255,255,255,.5);font-weight:300}
     nav{display:flex;gap:1.5rem}nav a{font-size:1.1rem;font-weight:500;letter-spacing:-.025em}
+    nav a:hover{opacity:.5}
+    .projects{padding:38vh 1.75rem 30vh}
+    .project{position:relative;display:block;text-align:center;font-size:clamp(2.6rem,9vw,8rem);font-weight:700;text-transform:uppercase;line-height:.92;letter-spacing:-.02em;transition:opacity .2s}
+    .project .y{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:.9rem;font-weight:500;letter-spacing:0;line-height:1;opacity:0;scale:.6;transition:opacity .2s,scale .35s cubic-bezier(.2,1.4,.4,1)}
+    .project:hover .y{opacity:1;scale:1}
+    .projects:hover .project{opacity:.2}.projects .project:hover{opacity:1}
+    #preview{position:fixed;pointer-events:none;width:480px;height:600px;object-fit:cover;opacity:0;scale:.8;transition:opacity .2s,scale .35s cubic-bezier(.2,1.4,.4,1);z-index:9;mix-blend-mode:difference}
+    #preview.on{opacity:1;scale:1}
+    @media(max-width:768px){#preview{display:none}.name,nav a{font-size:.95rem}nav{gap:1rem}.project .y{font-size:.75rem}.projects{padding-top:32vh}.project{font-size:clamp(2.2rem,12vw,4rem)}}
     /* --- INFO POPUP --- */
     #info-overlay {
       display: none;
@@ -123,20 +110,10 @@
       color: rgba(255,255,255,0.6);
       border-color: rgba(255,255,255,0.2);
     }
-
-    #preview{position:fixed;pointer-events:none;width:520px;height:660px;object-fit:cover;border-radius:0;opacity:0;transition:opacity .2s;z-index:9;mix-blend-mode:difference;filter:grayscale(.15) contrast(1.1)}
-    .list{position:absolute;left:0;right:0;bottom:0;padding:0 1.75rem 1.5rem}
-    .cap{display:grid;grid-template-columns:1fr 5rem;font-size:.9rem;color:rgba(255,255,255,.45);padding-bottom:.6rem}
-    .row{display:grid;grid-template-columns:1fr 5rem;align-items:baseline;border-top:1px solid rgba(255,255,255,.85);padding:.5rem 0 .6rem;transition:background .15s,color .15s}
-    .row .t{font-size:clamp(1.8rem,4.2vw,3.4rem);font-weight:300;letter-spacing:-.03em;line-height:1}
-    .row .l,.row .y{font-size:.95rem;letter-spacing:-.02em}
-    .list:hover .row{opacity:.22}.list .row:hover{opacity:1}.row{transition:opacity .2s}
-    
-    body{min-height:100vh;position:relative}
-    @media(max-width:768px){#preview{display:none}.cap{display:none}.row{grid-template-columns:1fr 3rem}.row .l{display:none}.row .t{font-size:1.8rem}}
   </style>
 </head>
 <body>
+  <img id="preview" src="" alt="">
   <!-- INFO POPUP -->
   <div id="info-overlay">
     <div id="info-popup">
@@ -147,20 +124,18 @@
       <a class="info-email" href="mailto:hallo@noahbill.ch">hallo@noahbill.ch</a>
     </div>
   </div>
-
-  <img id="preview" src="" alt="">
-    <header>
-      <div class="name">Noah Bill<br><span>Visuelle Gestaltung</span></div>
-      <nav><a href="/archive.html">Archiv</a><a href="/shots.html">Shots</a><a href="#" id="info-btn">Info</a></nav>
-    </header>
-  <div class="list"><a class="row" href="/les-mecs-sportifs.html" data-image="https://freight.cargo.site/t/original/i/X2903072132058560340976237192798/dedeAA017A-2.jpg"><span class="t">Les Mecs Sportifs</span><span class="y">2026</span></a>
-<a class="row" href="/jahrring.html" data-image="images/Jahrring/frontpage.png"><span class="t">Jahrring</span><span class="y">2019</span></a>
-<a class="row" href="/motel-pool.html" data-image="images/motel-pool/PB_Motel-Pool.jpg"><span class="t">Motel Pool</span><span class="y">2025</span></a>
-<a class="row" href="/a24-frames.html" data-image="images/a24-frames/a24_cover.png"><span class="t">A24 Frames</span><span class="y">2025</span></a>
-<a class="row" href="/chinder-buechli.html" data-image="images/chinder-buechli/fuer-wander.png"><span class="t">Chinder-Büechli</span><span class="y">2020</span></a>
-<a class="row" href="/locals.html" data-image="images/locals/LOCALS_Magazin_OHNEHG_V2.png"><span class="t">LOCALS</span><span class="y">2026</span></a>
+  <header>
+    <div class="name"><a href="/index.html">Noah Bill</a><span>Visuelle Gestaltung</span></div>
+    <nav><a href="/archive.html">Archiv</a><a href="/shots.html">Shots</a><a href="#" id="info-btn">Info</a></nav>
+  </header>
+  <div class="projects">
+    <a class="project" href="/les-mecs-sportifs.html" data-image="https://freight.cargo.site/t/original/i/X2903072132058560340976237192798/dedeAA017A-2.jpg">Les Mecs Sportifs<span class="y">2026</span></a>
+    <a class="project" href="/jahrring.html" data-image="images/Jahrring/frontpage.png">Jahrring<span class="y">2019</span></a>
+    <a class="project" href="/motel-pool.html" data-image="images/motel-pool/PB_Motel-Pool.jpg">Motel Pool<span class="y">2025</span></a>
+    <a class="project" href="/a24-frames.html" data-image="images/a24-frames/a24_cover.png">A24 Frames<span class="y">2025</span></a>
+    <a class="project" href="/chinder-buechli.html" data-image="images/chinder-buechli/fuer-wander.png">Chinder-Büechli<span class="y">2020</span></a>
+    <a class="project" href="/locals.html" data-image="images/locals/LOCALS_Magazin_OHNEHG_V2.png">LOCALS<span class="y">2026</span></a>
   </div>
-
   <script>
     // INFO POPUP
     const overlay = document.getElementById('info-overlay');
@@ -191,7 +166,8 @@
 
     const preview=document.getElementById('preview');
     document.addEventListener('mousemove',e=>{preview.style.left=(e.clientX-preview.offsetWidth/2)+'px';preview.style.top=Math.max(80,Math.min(innerHeight-preview.offsetHeight-20,e.clientY-preview.offsetHeight/2))+'px'});
-    document.querySelectorAll('[data-image]').forEach(a=>{a.addEventListener('mouseenter',()=>{preview.src=a.dataset.image;preview.style.opacity=1});a.addEventListener('mouseleave',()=>{preview.style.opacity=0})});
+    document.querySelectorAll('[data-image]').forEach(a=>{a.addEventListener('mouseenter',()=>{preview.src=a.dataset.image;preview.classList.add('on')});a.addEventListener('mouseleave',()=>{preview.classList.remove('on')})});
+
   </script>
 </body>
 </html>
