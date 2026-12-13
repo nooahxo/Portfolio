@@ -26,12 +26,12 @@
     nav{display:flex;gap:1.5rem}nav a{font-size:1.1rem;font-weight:500;letter-spacing:-.025em}
     nav a:hover{opacity:.5}
     .projects{padding:38vh 1.75rem 30vh}
-    .project{position:relative;display:block;text-align:center;font-size:clamp(2.6rem,9vw,8rem);font-weight:700;text-transform:uppercase;line-height:.92;letter-spacing:-.02em;transition:opacity .2s}
+    .project{position:relative;z-index:1;display:block;text-align:center;font-size:clamp(2.6rem,9vw,8rem);font-weight:700;text-transform:uppercase;line-height:.92;letter-spacing:-.02em;transition:opacity .2s}
     .project .y{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:.9rem;font-weight:500;letter-spacing:0;line-height:1;opacity:0;scale:.6;transition:opacity .2s,scale .35s cubic-bezier(.2,1.4,.4,1)}
     .project:hover .y{opacity:1;scale:1}
-    .projects:hover .project{opacity:.2}.projects .project:hover{opacity:1}
+    .project:hover{z-index:6}
     #trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8;mix-blend-mode:difference}
-    #preview{position:fixed;pointer-events:none;width:480px;height:600px;object-fit:cover;opacity:0;scale:.8;transition:opacity .2s,scale .35s cubic-bezier(.2,1.4,.4,1);z-index:9;mix-blend-mode:difference}
+    #preview{position:fixed;pointer-events:none;width:360px;height:450px;object-fit:cover;opacity:0;scale:.8;transition:opacity .2s,scale .35s cubic-bezier(.2,1.4,.4,1);z-index:5;mix-blend-mode:difference}
     #preview.on{opacity:1;scale:1}
     @media(max-width:768px){#preview{display:none}.name,nav a{font-size:.95rem}nav{gap:1rem}.project .y{font-size:.75rem}.projects{padding-top:32vh}.project{font-size:clamp(2.2rem,12vw,4rem)}}
     /* --- INFO POPUP --- */
