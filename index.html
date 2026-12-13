@@ -30,6 +30,7 @@
     .project .y{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:.9rem;font-weight:500;letter-spacing:0;line-height:1;opacity:0;scale:.6;transition:opacity .2s,scale .35s cubic-bezier(.2,1.4,.4,1)}
     .project:hover .y{opacity:1;scale:1}
     .projects:hover .project{opacity:.2}.projects .project:hover{opacity:1}
+    #trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8;mix-blend-mode:difference}
     #preview{position:fixed;pointer-events:none;width:480px;height:600px;object-fit:cover;opacity:0;scale:.8;transition:opacity .2s,scale .35s cubic-bezier(.2,1.4,.4,1);z-index:9;mix-blend-mode:difference}
     #preview.on{opacity:1;scale:1}
     @media(max-width:768px){#preview{display:none}.name,nav a{font-size:.95rem}nav{gap:1rem}.project .y{font-size:.75rem}.projects{padding-top:32vh}.project{font-size:clamp(2.2rem,12vw,4rem)}}
@@ -113,6 +114,7 @@
   </style>
 </head>
 <body>
+  <canvas id="trail"></canvas>
   <img id="preview" src="" alt="">
   <!-- INFO POPUP -->
   <div id="info-overlay">
@@ -168,6 +170,29 @@
     document.addEventListener('mousemove',e=>{preview.style.left=(e.clientX-preview.offsetWidth/2)+'px';preview.style.top=Math.max(80,Math.min(innerHeight-preview.offsetHeight-20,e.clientY-preview.offsetHeight/2))+'px'});
     document.querySelectorAll('[data-image]').forEach(a=>{a.addEventListener('mouseenter',()=>{preview.src=a.dataset.image;preview.classList.add('on')});a.addEventListener('mouseleave',()=>{preview.classList.remove('on')})});
 
+    // CURSOR-TRAIL: Negativ-Linie (invertiert alles darunter)
+    (function(){
+      if(matchMedia('(pointer:coarse)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+      const cv=document.getElementById('trail'),cx=cv.getContext('2d');
+      let w,h,dpr=Math.min(devicePixelRatio||1,2);
+      function size(){w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+      size();addEventListener('resize',size);
+      const pts=[],LIFE=700;
+      addEventListener('mousemove',e=>{pts.push({x:e.clientX,y:e.clientY,t:performance.now()})});
+      function frame(now){
+        cx.clearRect(0,0,w,h);
+        while(pts.length&&now-pts[0].t>LIFE)pts.shift();
+        cx.lineCap='round';cx.lineJoin='round';
+        for(let i=1;i<pts.length;i++){
+          const a=pts[i-1],b=pts[i],k=1-(now-b.t)/LIFE;
+          cx.strokeStyle='#fff';
+          cx.lineWidth=k*24;
+          cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
   </script>
 </body>
 </html>
