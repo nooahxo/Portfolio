@@ -376,7 +376,7 @@
 
     // SITE-INFO POPUP
     const overlay = document.getElementById('info-overlay');
-    document.getElementById('info-btn').addEventListener('click', function(e) { overlay.classList.add('open'); });
+    document.getElementById('info-btn').addEventListener('click', function(e) {  });
     document.getElementById('info-close').addEventListener('click', function() { overlay.classList.remove('open'); });
     overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.classList.remove('open'); });
     function updateClock() {

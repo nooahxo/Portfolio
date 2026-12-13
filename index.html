@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>Noah Bill</title>
   <meta name="description" content="Visual Archive">
   <meta property="og:title" content="Noah Bill">
@@ -130,7 +132,7 @@
   </div>
   <header>
     <div class="name"><a href="/index.html">Noah Bill</a><span>Visual Design</span></div>
-    <nav><a href="/archive.html">Archive</a><a href="/shots.html">Shots</a><a href="#" id="info-btn">Info</a></nav>
+    <nav><a href="/archive.html">Archive</a><a href="/shots.html">Shots</a><a href="/info.html" id="info-btn">Info</a></nav>
   </header>
   <div class="projects">
     <a class="project" href="/les-mecs-sportifs.html" data-image="https://freight.cargo.site/t/original/i/X2903072132058560340976237192798/dedeAA017A-2.jpg">Les Mecs Sportifs<span class="y">2026</span></a>
@@ -144,8 +146,7 @@
     // INFO POPUP
     const overlay = document.getElementById('info-overlay');
     document.getElementById('info-btn').addEventListener('click', function(e) {
-      e.preventDefault();
-      overlay.classList.add('open');
+      
     });
     document.getElementById('info-close').addEventListener('click', function() {
       overlay.classList.remove('open');
