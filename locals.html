@@ -301,6 +301,17 @@
       .info-left { max-width: 100%; }
       .info-desc { font-size: 0.9rem; }
     }
+    /* --- MOBILE: Leiste in zwei Zeilen --- */
+    @media (max-width: 768px) {
+      .bar-row { flex-direction: column; align-items: stretch; gap: 0.45rem; padding: 0.8rem 1rem; }
+      .bar-left { width: 100%; gap: 0.6rem; min-width: 0; }
+      .bar-project { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+      .bar-info-btn { margin-left: auto; white-space: nowrap; }
+      .bar-nav { justify-content: space-between; gap: 0; }
+      .bar-nav a { white-space: nowrap; font-size: 0.8rem; opacity: 0.75; }
+      .gallery { padding-bottom: 5.5rem; }
+      .info-panel-inner { gap: 1rem; }
+    }
   </style>
 </head>
 <body>

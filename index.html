@@ -37,7 +37,14 @@
     #trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8;mix-blend-mode:difference}
     #preview{position:fixed;pointer-events:none;width:360px;height:450px;object-fit:cover;opacity:0;scale:.8;transition:opacity .2s,scale .35s cubic-bezier(.2,1.4,.4,1);z-index:5;mix-blend-mode:difference}
     #preview.on{opacity:1;scale:1}
-    @media(max-width:768px){#preview{display:none}.name,nav a{font-size:.95rem}nav{gap:1rem}.project .y{font-size:.75rem}.projects{padding-top:32vh}.project{font-size:clamp(2.2rem,12vw,4rem)}}
+    @media(max-width:768px){
+      .name,nav a{font-size:.95rem}nav{gap:1rem}
+      .projects{padding:30vh 1rem 22vh}
+      .project{font-size:clamp(1.6rem,7.4vw,2.6rem);line-height:1.12;white-space:nowrap}
+      .project .y{opacity:.55;scale:1;font-size:.7rem}
+      .project.armed{z-index:6}
+      #preview{width:56vw;height:70vw;left:50%!important;top:17vh!important;translate:-50% 0}
+    }
     /* --- INFO POPUP --- */
     #info-overlay {
       display: none;
@@ -171,7 +178,23 @@
 
     const preview=document.getElementById('preview');
     document.addEventListener('mousemove',e=>{preview.style.left=(e.clientX-preview.offsetWidth/2)+'px';preview.style.top=Math.max(80,Math.min(innerHeight-preview.offsetHeight-20,e.clientY-preview.offsetHeight/2))+'px'});
-    document.querySelectorAll('[data-image]').forEach(a=>{a.addEventListener('mouseenter',()=>{preview.src=a.dataset.image;preview.classList.add('on')});a.addEventListener('mouseleave',()=>{preview.classList.remove('on')})});
+    if(!matchMedia('(pointer:coarse)').matches){document.querySelectorAll('[data-image]').forEach(a=>{a.addEventListener('mouseenter',()=>{preview.src=a.dataset.image;preview.classList.add('on')});a.addEventListener('mouseleave',()=>{preview.classList.remove('on')})});}
+
+    // MOBILE: erstes Tippen zeigt das Vorschaubild, zweites Tippen öffnet das Projekt
+    if(matchMedia('(pointer:coarse)').matches){
+      const links=document.querySelectorAll('a.project');
+      links.forEach(a=>a.addEventListener('click',e=>{
+        if(!a.classList.contains('armed')){
+          e.preventDefault();
+          links.forEach(l=>l.classList.remove('armed'));
+          a.classList.add('armed');
+          preview.src=a.dataset.image;preview.classList.add('on');
+        }
+      }));
+      document.addEventListener('click',e=>{
+        if(!e.target.closest('a.project')){links.forEach(l=>l.classList.remove('armed'));preview.classList.remove('on')}
+      });
+    }
 
     // CURSOR: Zeichnen – gleichmässig dicke Negativ-Linie, löst sich vom Anfang her auf
     (function(){
