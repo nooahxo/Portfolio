@@ -173,24 +173,27 @@
     document.addEventListener('mousemove',e=>{preview.style.left=(e.clientX-preview.offsetWidth/2)+'px';preview.style.top=Math.max(80,Math.min(innerHeight-preview.offsetHeight-20,e.clientY-preview.offsetHeight/2))+'px'});
     document.querySelectorAll('[data-image]').forEach(a=>{a.addEventListener('mouseenter',()=>{preview.src=a.dataset.image;preview.classList.add('on')});a.addEventListener('mouseleave',()=>{preview.classList.remove('on')})});
 
-    // CURSOR-TRAIL: Negativ-Linie (invertiert alles darunter)
+    // CURSOR: Zeichnen – gleichmässig dicke Negativ-Linie, löst sich vom Anfang her auf
     (function(){
       if(matchMedia('(pointer:coarse)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
       const cv=document.getElementById('trail'),cx=cv.getContext('2d');
       let w,h,dpr=Math.min(devicePixelRatio||1,2);
       function size(){w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
       size();addEventListener('resize',size);
-      const pts=[],LIFE=700;
+      const pts=[],LIFE=1600,WIDTH=9;
       addEventListener('mousemove',e=>{pts.push({x:e.clientX,y:e.clientY,t:performance.now()})});
       function frame(now){
         cx.clearRect(0,0,w,h);
         while(pts.length&&now-pts[0].t>LIFE)pts.shift();
-        cx.lineCap='round';cx.lineJoin='round';
-        for(let i=1;i<pts.length;i++){
-          const a=pts[i-1],b=pts[i],k=1-(now-b.t)/LIFE;
-          cx.strokeStyle='#fff';
-          cx.lineWidth=k*24;
-          cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();
+        if(pts.length>1){
+          cx.strokeStyle='#fff';cx.lineWidth=WIDTH;cx.lineCap='round';cx.lineJoin='round';
+          cx.beginPath();cx.moveTo(pts[0].x,pts[0].y);
+          for(let i=1;i<pts.length-1;i++){
+            const mx=(pts[i].x+pts[i+1].x)/2,my=(pts[i].y+pts[i+1].y)/2;
+            cx.quadraticCurveTo(pts[i].x,pts[i].y,mx,my);
+          }
+          cx.lineTo(pts[pts.length-1].x,pts[pts.length-1].y);
+          cx.stroke();
         }
         requestAnimationFrame(frame);
       }
