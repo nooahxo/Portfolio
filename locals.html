@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOCALS — Noah Bill</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #000;
+      --black-mid: rgba(0, 0, 0, 0.5);
+    }
+
+    html, body {
+      height: auto;
+    }
+
+    body {
+      font-family: 'Instrument Sans', sans-serif;
+      background: #000;
+      color: var(--black);
+      padding-bottom: 4.5rem; /* Platz für die fixe Bottom-Bar */
+    }
+
+    /* --- HEADER --- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 1.5rem 1.75rem;
+      mix-blend-mode: difference;
+    }
+
+    .name {
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .name span {
+      display: block;
+      font-weight: 400;
+      opacity: 0.7;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.025em;
+    }
+
+    /* --- GALLERY (vertikal, normaler Seiten-Scroll) --- */
+    .gallery {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Standard: eine Zeile = ein volles Bild */
+    .gallery-row {
+      width: 100%;
+      background: #000;
+    }
+
+    .gallery-row img,
+    .gallery-row video {
+      width: 100%;
+      aspect-ratio: 1853 / 870;
+      height: auto;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Optional: .gallery-row.double = zwei Elemente nebeneinander (z.B. Hochformate/Video) */
+    .gallery-row.double {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .gallery-row.double img,
+    .gallery-row.double video {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-row.double {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* --- BOTTOM BAR --- */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 700;
+    }
+
+    .bar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 1.75rem;
+      mix-blend-mode: difference;
+    }
+
+    .bar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .bar-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 50%;
+      border: 1px solid #fff;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .bar-project {
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .bar-info-btn {
+      background: none;
+      border: none;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .bar-count {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .bar-nav a {
+      font-size: 0.95rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+    }
+
+
+    .info-panel {
+      max-height: 0;
+      overflow: hidden;
+      background: #fff;
+      transition: max-height 0.4s ease;
+    }
+
+    .info-panel.open {
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .info-panel-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      padding: 1.5rem 1.75rem 2rem;
+    }
+
+    .info-left {
+      flex: 1;
+      max-width: 60%;
+    }
+
+    .info-desc {
+      color: #000;
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .info-credit {
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #000;
+    }
+
+    .info-credit a,
+    .meta-value a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .info-credit a:hover,
+    .meta-value a:hover {
+      color: rgba(0, 0, 0, 0.5);
+    }
+
+    .info-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      flex-shrink: 0;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 0.4rem;
+      line-height: 1.35;
+    }
+
+    .meta-label {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #000;
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: #000;
+    }
+
+    /* --- INFO POPUP (Site-Info, separat von der Projekt-Info-Bar) --- */
+    #info-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 10000; backdrop-filter: blur(4px); }
+    #info-overlay.open { display: flex; align-items: center; justify-content: center; }
+    #info-popup { background: #111; padding: 2.5rem; width: 420px; max-width: 90vw; position: relative; border-radius: 18px; }
+    #info-close { position: absolute; top: 1rem; right: 1.25rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: rgba(255,255,255,0.4); font-family: 'Instrument Sans', sans-serif; line-height: 1; }
+    #info-close:hover { color: #fff; }
+    .info-time { font-size: 0.85rem; font-weight: 400; color: rgba(255,255,255,0.4); margin-bottom: 1.25rem; }
+    .info-name { font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; color: #fff; }
+    .info-bio { font-size: 0.95rem; font-weight: 400; line-height: 1.6; color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; }
+    .info-email { font-size: 0.95rem; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); }
+
+    /* --- MOBILE --- */
+    @media (max-width: 768px) {
+      .name { font-size: 0.95rem; }
+      nav { gap: 1rem; }
+      nav a { font-size: 0.95rem; }
+      .bar-row { padding: 1rem 1.25rem; }
+      .bar-project, .bar-info-btn, .bar-nav a { font-size: 0.9rem; }
+      .info-panel-inner {
+        flex-direction: column;
+        gap: 1.25rem;
+        padding: 1.25rem 1.25rem 1.75rem;
+      }
+      .info-left { max-width: 100%; }
+      .info-desc { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a class="name" href="/index.html">
+      Noah Bill<br>
+      <span>Visuelle Gestaltung</span>
+    </a>
+    <nav>
+      <a href="/archive.html">Archiv</a>
+      <a href="/shots.html">Shots</a>
+      <a href="#" id="info-btn">Info</a>
+    </nav>
+  </header>
+
+  <!-- GALLERY -->
+  <div class="gallery" id="gallery">
+    <div class="gallery-row"><video src="/images/Locals/LOCALS_Versetzt_Web_720p.mp4" autoplay muted loop playsinline></video></div>
+    <!-- Produktbilder folgen -->
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div class="bottom-bar">
+    <div class="bar-row">
+      <div class="bar-left">
+        <span class="bar-badge">6</span>
+        <span class="bar-project">LOCALS</span>
+        <button class="bar-info-btn" id="info-toggle">+ Info</button>
+      </div>
+      <div class="bar-nav">
+        <a href="/chinder-buechli.html">Vorheriges Projekt</a>
+        <a href="/les-mecs-sportifs.html">Nächstes Projekt</a>
+      </div>
+    </div>
+
+    <div class="info-panel" id="info-panel">
+      <div class="info-panel-inner">
+        <div class="info-left">
+          <p class="info-desc">KOMMT NOCH</p>
+        </div>
+
+        <div class="info-meta">
+          <div class="meta-row">
+            <span class="meta-label">Kunde:</span>
+            <span class="meta-value">Projekt SfGBB HF VG</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Leistungen:</span>
+            <span class="meta-value">Editorial Design, Fotografie</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Jahr:</span>
+            <span class="meta-value">2026</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Mentoring:</span>
+            <span class="meta-value">Céline Beyeler, Annina Mettler</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO POPUP (Site-Info) -->
+  <div id="info-overlay">
+    <div id="info-popup">
+      <button id="info-close">×</button>
+      <div class="info-time" id="info-clock"></div>
+      <div class="info-name">Noah Bill</div>
+      <p class="info-bio">Graphic designer and visual communicator based in Switzerland. Currently studying Visuelle Gestaltung and working on projects that sit at the intersection of type, image and concept.</p>
+      <a class="info-email" href="mailto:hallo@noahbill.ch">hallo@noahbill.ch</a>
+    </div>
+  </div>
+
+  <script>
+    // (Bildzähler entfernt zugunsten von Vorheriges/Nächstes Projekt)
+
+    // INFO-BAR (Projektbeschreibung) auf-/zuklappen
+    const infoToggle = document.getElementById('info-toggle');
+    const infoPanel = document.getElementById('info-panel');
+    infoToggle.addEventListener('click', function() {
+      const isOpen = infoPanel.classList.toggle('open');
+      infoToggle.textContent = isOpen ? '− Info' : '+ Info';
+    });
+
+    // SITE-INFO POPUP
+    const overlay = document.getElementById('info-overlay');
+    document.getElementById('info-btn').addEventListener('click', function(e) { e.preventDefault(); overlay.classList.add('open'); });
+    document.getElementById('info-close').addEventListener('click', function() { overlay.classList.remove('open'); });
+    overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.classList.remove('open'); });
+    function updateClock() {
+      const now = new Date();
+      const time = now.toLocaleTimeString('de-CH', { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('info-clock').textContent = 'Bern (CH) — ' + time;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+
+</body>
+</html>
