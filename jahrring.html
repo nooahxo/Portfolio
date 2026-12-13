@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="/favicon.png">
   <title>Jahrring — Noah Bill</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+    /* Aaux Next: Webfont-Dateien in /fonts/ ablegen (Regular, Medium, Bold). Fehlt eine Datei, greift Roboto. */
+    @font-face{font-family:'Aaux';src:url('/fonts/AauxNext-Regular.woff2') format('woff2'),url('/fonts/AauxNext-Regular.woff') format('woff');font-weight:400;font-display:swap}
+    @font-face{font-family:'Aaux';src:url('/fonts/AauxNext-Medium.woff2') format('woff2'),url('/fonts/AauxNext-Medium.woff') format('woff');font-weight:500;font-display:swap}
+    @font-face{font-family:'Aaux';src:url('/fonts/AauxNext-Bold.woff2') format('woff2'),url('/fonts/AauxNext-Bold.woff') format('woff');font-weight:700;font-display:swap}
 
     *, *::before, *::after {
       box-sizing: border-box;
@@ -24,7 +28,7 @@
     }
 
     body {
-      font-family: 'Instrument Sans', sans-serif;
+      font-family:'Aaux','Roboto',sans-serif;
       background: #000;
       color: var(--black);
       padding-bottom: 4.5rem; /* Platz für die fixe Bottom-Bar */
@@ -164,7 +168,7 @@
     .bar-info-btn {
       background: none;
       border: none;
-      font-family: 'Instrument Sans', sans-serif;
+      font-family:'Aaux','Roboto',sans-serif;
       font-size: 1rem;
       font-weight: 500;
       letter-spacing: -0.01em;
@@ -254,7 +258,7 @@
     #info-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 10000; backdrop-filter: blur(4px); }
     #info-overlay.open { display: flex; align-items: center; justify-content: center; }
     #info-popup { background: #111; padding: 2.5rem; width: 420px; max-width: 90vw; position: relative; border-radius: 18px; }
-    #info-close { position: absolute; top: 1rem; right: 1.25rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: rgba(255,255,255,0.4); font-family: 'Instrument Sans', sans-serif; line-height: 1; }
+    #info-close { position: absolute; top: 1rem; right: 1.25rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: rgba(255,255,255,0.4); font-family:'Aaux','Roboto',sans-serif; line-height: 1; }
     #info-close:hover { color: #fff; }
     .info-time { font-size: 0.85rem; font-weight: 400; color: rgba(255,255,255,0.4); margin-bottom: 1.25rem; }
     .info-name { font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; color: #fff; }
@@ -283,10 +287,10 @@
   <header>
     <a class="name" href="/index.html">
       Noah Bill<br>
-      <span>Visuelle Gestaltung</span>
+      <span>Visual Design</span>
     </a>
     <nav>
-      <a href="/archive.html">Archiv</a>
+      <a href="/archive.html">Archive</a>
       <a href="/shots.html">Shots</a>
       <a href="#" id="info-btn">Info</a>
     </nav>
@@ -295,9 +299,9 @@
   <!-- GALLERY -->
   <div class="gallery" id="gallery">
     <div class="gallery-row"><img src="/images/Jahrring/Cover-breit.png" alt="Jahrring — Cover"></div>
-    <div class="gallery-row"><img src="/images/Jahrring/Inhalt1.jpg" alt="Jahrring — Inhalt 1"></div>
-    <div class="gallery-row"><img src="/images/Jahrring/Inhalt2.jpg" alt="Jahrring — Inhalt 2"></div>
-    <div class="gallery-row"><img src="/images/Jahrring/Inhalt3.jpg" alt="Jahrring — Inhalt 3"></div>
+    <div class="gallery-row"><img src="/images/Jahrring/Inhalt1.jpg" alt="Jahrring — Content 1"></div>
+    <div class="gallery-row"><img src="/images/Jahrring/Inhalt2.jpg" alt="Jahrring — Content 2"></div>
+    <div class="gallery-row"><img src="/images/Jahrring/Inhalt3.jpg" alt="Jahrring — Content 3"></div>
 
     <div class="book-divider"></div>
 
@@ -319,26 +323,26 @@
         <button class="bar-info-btn" id="info-toggle">+ Info</button>
       </div>
       <div class="bar-nav">
-        <a href="/les-mecs-sportifs.html">Vorheriges Projekt</a>
-        <a href="/locals.html">Nächstes Projekt</a>
+        <a href="/les-mecs-sportifs.html">Previous project</a>
+        <a href="/locals.html">Next project</a>
       </div>
     </div>
 
     <div class="info-panel" id="info-panel">
       <div class="info-panel-inner">
-        <p class="info-desc">Im Rahmen meiner Ausbildung durfte ich ein Buchprojekt von Grund auf selbstständig konzipieren und umsetzen. Dabei lag die gestalterische Entscheidungsfreiheit vollständig bei mir – von der Wahl des Papiers über das Format und die Typografie bis hin zur gesamten Gestaltung und Produktion.</p>
+        <p class="info-desc">As part of my apprenticeship, I was able to conceive and realise a book project independently from scratch. Creative freedom was entirely mine – from choosing the paper, format and typography through to the overall design and production.</p>
 
         <div class="info-meta">
           <div class="meta-row">
-            <span class="meta-label">Kunde:</span>
+            <span class="meta-label">Client:</span>
             <span class="meta-value">rubmedia AG</span>
           </div>
           <div class="meta-row">
-            <span class="meta-label">Leistungen:</span>
-            <span class="meta-value">Editorial Design, Bildbearbeitung, Druckvorstufe</span>
+            <span class="meta-label">Services:</span>
+            <span class="meta-value">Editorial Design, Image Editing, Prepress</span>
           </div>
           <div class="meta-row">
-            <span class="meta-label">Jahr:</span>
+            <span class="meta-label">Year:</span>
             <span class="meta-value">2019</span>
           </div>
         </div>
@@ -352,7 +356,7 @@
       <button id="info-close">×</button>
       <div class="info-time" id="info-clock"></div>
       <div class="info-name">Noah Bill</div>
-      <p class="info-bio">Graphic designer and visual communicator based in Switzerland. Currently studying Visuelle Gestaltung and working on projects that sit at the intersection of type, image and concept.</p>
+      <p class="info-bio">Graphic designer and visual communicator based in Switzerland. Currently studying Visual Design and working on projects that sit at the intersection of type, image and concept.</p>
       <a class="info-email" href="mailto:hallo@noahbill.ch">hallo@noahbill.ch</a>
     </div>
   </div>
@@ -375,7 +379,7 @@
     overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.classList.remove('open'); });
     function updateClock() {
       const now = new Date();
-      const time = now.toLocaleTimeString('de-CH', { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const time = now.toLocaleTimeString('en-GB', { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit', second: '2-digit' });
       document.getElementById('info-clock').textContent = 'Bern (CH) — ' + time;
     }
     updateClock();

@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="/favicon.png">
   <title>Noah Bill</title>
-  <meta name="description" content="Visual Archiv">
+  <meta name="description" content="Visual Archive">
   <meta property="og:title" content="Noah Bill">
-  <meta property="og:description" content="Visual Archiv">
+  <meta property="og:description" content="Visual Archive">
   <meta property="og:url" content="https://noahbill.ch">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Noah Bill">
-  <meta name="twitter:description" content="Visual Archiv">
+  <meta name="twitter:description" content="Visual Archive">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap');
-    /* Aaux Next Bold: Webfont-Dateien nach /fonts/ legen, sonst greift Roboto Bold */
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+    /* Aaux Next: Webfont-Dateien in /fonts/ ablegen (Regular, Medium, Bold). Fehlt eine Datei, greift Roboto. */
+    @font-face{font-family:'Aaux';src:url('/fonts/AauxNext-Regular.woff2') format('woff2'),url('/fonts/AauxNext-Regular.woff') format('woff');font-weight:400;font-display:swap}
+    @font-face{font-family:'Aaux';src:url('/fonts/AauxNext-Medium.woff2') format('woff2'),url('/fonts/AauxNext-Medium.woff') format('woff');font-weight:500;font-display:swap}
     @font-face{font-family:'Aaux';src:url('/fonts/AauxNext-Bold.woff2') format('woff2'),url('/fonts/AauxNext-Bold.woff') format('woff');font-weight:700;font-display:swap}
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:'Aaux','Roboto',sans-serif;font-weight:700;background:#000;color:#fff;min-height:100vh}
@@ -68,7 +70,7 @@
       font-size: 1.5rem;
       cursor: pointer;
       color: rgba(255,255,255,0.4);
-      font-family: 'Roboto', sans-serif;
+      font-family:'Aaux','Roboto',sans-serif;
       line-height: 1;
     }
 
@@ -122,13 +124,13 @@
       <button id="info-close">×</button>
       <div class="info-time" id="info-clock"></div>
       <div class="info-name">Noah Bill</div>
-      <p class="info-bio">Graphic designer and visual communicator based in Switzerland. Currently studying Visuelle Gestaltung and working on projects that sit at the intersection of type, image and concept.</p>
+      <p class="info-bio">Graphic designer and visual communicator based in Switzerland. Currently studying Visual Design and working on projects that sit at the intersection of type, image and concept.</p>
       <a class="info-email" href="mailto:hallo@noahbill.ch">hallo@noahbill.ch</a>
     </div>
   </div>
   <header>
-    <div class="name"><a href="/index.html">Noah Bill</a><span>Visuelle Gestaltung</span></div>
-    <nav><a href="/archive.html">Archiv</a><a href="/shots.html">Shots</a><a href="#" id="info-btn">Info</a></nav>
+    <div class="name"><a href="/index.html">Noah Bill</a><span>Visual Design</span></div>
+    <nav><a href="/archive.html">Archive</a><a href="/shots.html">Shots</a><a href="#" id="info-btn">Info</a></nav>
   </header>
   <div class="projects">
     <a class="project" href="/les-mecs-sportifs.html" data-image="https://freight.cargo.site/t/original/i/X2903072132058560340976237192798/dedeAA017A-2.jpg">Les Mecs Sportifs<span class="y">2026</span></a>
@@ -155,7 +157,7 @@
     // LIVE CLOCK (European time — CET/CEST)
     function updateClock() {
       const now = new Date();
-      const time = now.toLocaleTimeString('de-CH', {
+      const time = now.toLocaleTimeString('en-GB', {
         timeZone: 'Europe/Zurich',
         hour: '2-digit',
         minute: '2-digit',
