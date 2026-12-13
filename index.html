@@ -39,101 +39,13 @@
       cursor: default;
     }
 
-    /* --- LAYOUT --- */
-    .site {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 100vh;
-      padding: 1.5rem 1.75rem;
-    }
-
-    /* --- HEADER --- */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-    }
-
-    .name {
-      font-size: 1.1rem;
-      font-weight: 500;
-      line-height: 1.2;
-      letter-spacing: -0.025em;
-    }
-
-    .name span {
-      display: block;
-      color: var(--black-mid);
-      font-weight: 300;
-    }
-
-    nav {
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    nav a {
-      font-size: 1.1rem;
-      font-weight: 500;
-      color: var(--black);
-      text-decoration: none;
-      letter-spacing: -0.025em;
-    }
-
-    nav a:hover {
-      color: var(--black-mid);
-    }
-
-    /* --- PROJECTS --- */
-    .projects-section {
-      padding-bottom: 0.25rem;
-    }
-
-    .label {
-      font-size: 1.1rem;
-      font-weight: 400;
-      color: var(--black);
-      letter-spacing: -0.025em;
-      margin-bottom: 0.35rem;
-    }
-
-    .projects {
-      font-size: clamp(2.8rem, 7vw, 5.5rem);
-      font-weight: 500;
-      line-height: 1.05;
-      letter-spacing: -0.035em;
-    }
-
-    .projects a {
-      color: var(--black);
-      text-decoration: none;
-      display: inline;
-      white-space: nowrap;
-      transition: color 0.15s ease;
-      cursor: pointer;
-    }
-
-    /* Hover-Farbe wird per JS zufällig gesetzt, siehe Script unten */
-
-    .projects .sep {
-      color: var(--black);
-      font-weight: 400;
-    }
-
-    /* --- PREVIEW IMAGE --- */
-    #preview {
-      position: fixed;
-      pointer-events: none;
-      width: 480px;
-      height: 600px;
-      object-fit: cover;
-      border-radius: 18px;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-      z-index: 9999;
-      display: block;
-    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Instrument Sans',sans-serif;background:#0b0b0b;color:#fff}
+    a{color:inherit;text-decoration:none}
+    header{display:flex;justify-content:space-between;align-items:flex-start;padding:1.5rem 1.75rem;position:relative;z-index:5}
+    .name{font-size:1.1rem;font-weight:500;line-height:1.2;letter-spacing:-.025em}
+    .name span{display:block;color:rgba(255,255,255,.45);font-weight:300}
+    nav{display:flex;gap:1.5rem}nav a{font-size:1.1rem;font-weight:500;letter-spacing:-.025em}
     /* --- INFO POPUP --- */
     #info-overlay {
       display: none;
@@ -212,41 +124,19 @@
       border-color: rgba(255,255,255,0.2);
     }
 
-    /* --- MOBILE --- */
-    @media (max-width: 768px) {
-      #preview { display: none; }
-
-      .site {
-        padding: 1.25rem;
-      }
-
-      .name {
-        font-size: 0.95rem;
-      }
-
-      nav {
-        gap: 1rem;
-      }
-
-      nav a {
-        font-size: 0.95rem;
-      }
-
-      .label {
-        font-size: 0.95rem;
-      }
-
-      .projects {
-        font-size: clamp(2.2rem, 10vw, 3.4rem);
-        line-height: 1.1;
-      }
-    }
+    #preview{position:fixed;pointer-events:none;width:520px;height:660px;object-fit:cover;border-radius:0;opacity:0;transition:opacity .2s;z-index:9;mix-blend-mode:difference;filter:grayscale(.15) contrast(1.1)}
+    .list{position:absolute;left:0;right:0;bottom:0;padding:0 1.75rem 1.5rem}
+    .cap{display:grid;grid-template-columns:1fr 14rem 5rem;font-size:.9rem;color:rgba(255,255,255,.45);padding-bottom:.6rem}
+    .row{display:grid;grid-template-columns:1fr 14rem 5rem;align-items:baseline;border-top:1px solid rgba(255,255,255,.85);padding:.5rem 0 .6rem;transition:background .15s,color .15s}
+    .row .t{font-size:clamp(2.4rem,6vw,4.8rem);font-weight:500;letter-spacing:-.04em;line-height:1}
+    .row .l,.row .y{font-size:.95rem;letter-spacing:-.02em}
+    .list:hover .row{opacity:.22}.list .row:hover{opacity:1}.row{transition:opacity .2s}
+    
+    body{min-height:100vh;position:relative}
+    @media(max-width:768px){#preview{display:none}.cap{display:none}.row{grid-template-columns:1fr 3rem}.row .l{display:none}.row .t{font-size:2.2rem}}
   </style>
 </head>
 <body>
-
-  <img id="preview" src="" alt="">
-
   <!-- INFO POPUP -->
   <div id="info-overlay">
     <div id="info-popup">
@@ -258,71 +148,21 @@
     </div>
   </div>
 
-  <div class="site">
+  <img id="preview" src="" alt="">
     <header>
-      <div class="name">
-        Noah Bill<br>
-        <span>Visuelle Gestaltung</span>
-      </div>
-      <nav>
-        <a href="/archive.html">Archiv</a>
-        <a href="/shots.html">Shots</a>
-        <a href="#" id="info-btn">Info</a>
-      </nav>
+      <div class="name">Noah Bill<br><span>Visuelle Gestaltung</span></div>
+      <nav><a href="/archive.html">Archiv</a><a href="/shots.html">Shots</a><a href="#" id="info-btn">Info</a></nav>
     </header>
-
-    <div class="projects-section">
-      <div class="label">Ausgewählte Arbeiten:</div>
-      <div class="projects">
-        <a
-          class="project"
-          href="/les-mecs-sportifs.html"
-          data-image="https://freight.cargo.site/t/original/i/X2903072132058560340976237192798/dedeAA017A-2.jpg"
-        >Les Mecs Sportifs</a><span class="sep">, </span><a
-          class="project"
-          href="/jahrring.html"
-          data-image="images/Jahrring/frontpage.png"
-        >Jahrring</a><span class="sep">, </span><a
-          class="project"
-          href="/motel-pool.html"
-          data-image="images/motel-pool/PB_Motel-Pool.jpg"
-        >Motel Pool</a><span class="sep">, </span><a
-          class="project"
-          href="/a24-frames.html"
-          data-image="images/a24-frames/a24_cover.png"
-        >A24 Frames</a><span class="sep">, </span><a
-          class="project"
-          href="/chinder-buechli.html"
-          data-image="images/chinder-buechli/fuer-wander.png"
-        >Chinder-Büechli</a><span class="sep">, </span><a
-          class="project"
-          href="/locals.html"
-          data-image="images/locals/cover.jpg"
-        >LOCALS</a>
-      </div>
-    </div>
+  <div class="list"><div class="cap"><span>Ausgewählte Arbeiten</span><span>Leistung</span><span>Jahr</span></div>
+<a class="row" href="/les-mecs-sportifs.html" data-image="https://freight.cargo.site/t/original/i/X2903072132058560340976237192798/dedeAA017A-2.jpg"><span class="t">Les Mecs Sportifs</span><span class="l">Visuelle Identität</span><span class="y">2026</span></a>
+<a class="row" href="/jahrring.html" data-image="images/Jahrring/frontpage.png"><span class="t">Jahrring</span><span class="l">Editorial Design</span><span class="y">2019</span></a>
+<a class="row" href="/motel-pool.html" data-image="images/motel-pool/PB_Motel-Pool.jpg"><span class="t">Motel Pool</span><span class="l">Visuelle Identität</span><span class="y">2025</span></a>
+<a class="row" href="/a24-frames.html" data-image="images/a24-frames/a24_cover.png"><span class="t">A24 Frames</span><span class="l">Editorial Design</span><span class="y">2025</span></a>
+<a class="row" href="/chinder-buechli.html" data-image="images/chinder-buechli/fuer-wander.png"><span class="t">Chinder-Büechli</span><span class="l">Editorial Design</span><span class="y">2020</span></a>
+<a class="row" href="/locals.html" data-image="images/locals/LOCALS_Magazin_OHNEHG_V2.png"><span class="t">LOCALS</span><span class="l">Editorial Design</span><span class="y">2026</span></a>
   </div>
 
   <script>
-    const preview = document.getElementById('preview');
-
-    document.addEventListener('mousemove', function(e) {
-      preview.style.left = (e.clientX - preview.offsetWidth / 2) + 'px';
-      preview.style.top  = (e.clientY - preview.offsetHeight - 20) + 'px';
-    });
-
-    // ZUFÄLLIGE HOVER-FARBE
-    const hoverColors = ['#E8321B', '#1D4ED8', '#059669', '#D97706', '#7C3AED', '#DB2777', '#0EA5E9'];
-    document.querySelectorAll('a.project').forEach(function(link) {
-      link.addEventListener('mouseenter', function() {
-        const color = hoverColors[Math.floor(Math.random() * hoverColors.length)];
-        this.style.color = color;
-      });
-      link.addEventListener('mouseleave', function() {
-        this.style.color = '';
-      });
-    });
-
     // INFO POPUP
     const overlay = document.getElementById('info-overlay');
     document.getElementById('info-btn').addEventListener('click', function(e) {
@@ -350,19 +190,9 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    document.querySelectorAll('a.project').forEach(function(link) {
-      link.addEventListener('mouseenter', function() {
-        const img = this.getAttribute('data-image');
-        if (img) {
-          preview.src = img;
-          preview.style.opacity = '1';
-        }
-      });
-      link.addEventListener('mouseleave', function() {
-        preview.style.opacity = '0';
-      });
-    });
+    const preview=document.getElementById('preview');
+    document.addEventListener('mousemove',e=>{preview.style.left=(e.clientX-preview.offsetWidth/2)+'px';preview.style.top=Math.max(80,Math.min(innerHeight-preview.offsetHeight-20,e.clientY-preview.offsetHeight/2))+'px'});
+    document.querySelectorAll('[data-image]').forEach(a=>{a.addEventListener('mouseenter',()=>{preview.src=a.dataset.image;preview.style.opacity=1});a.addEventListener('mouseleave',()=>{preview.style.opacity=0})});
   </script>
-
 </body>
 </html>
