@@ -93,7 +93,8 @@
     .gallery-row img,
     .gallery-row video {
       width: 100%;
-      height: 100vh;
+      aspect-ratio: 1853 / 870;
+      height: auto;
       object-fit: cover;
       display: block;
     }
@@ -108,15 +109,12 @@
     .gallery-row.double img,
     .gallery-row.double video {
       width: 100%;
+      aspect-ratio: auto;
       height: 100%;
       object-fit: cover;
     }
 
     @media (max-width: 768px) {
-      .gallery-row img,
-      .gallery-row video {
-        height: 60vh;
-      }
       .gallery-row.double {
         grid-template-columns: 1fr;
       }
@@ -310,10 +308,10 @@
 
   <!-- GALLERY -->
   <div class="gallery" id="gallery">
-    <div class="gallery-row"><img src="/images/motel-pool/cover-troimt.jpg" alt="Motel Pool"></div>
-    <div class="gallery-row"><img src="/images/motel-pool/wohnig_cover.jpg" alt="Motel Pool"></div>
-    <div class="gallery-row"><img src="/images/motel-pool/kleine-cd.jpg" alt="Motel Pool"></div>
-    <div class="gallery-row"><img src="/images/motel-pool/zspaet-dran-frnes-checkin_cover3.png" alt="Motel Pool"></div>
+    <div class="gallery-row"><img src="/images/motel-pool/LOGO_MOTELPOOL.jpg" alt="Motel Pool — Logo"></div>
+    <div class="gallery-row"><img src="/images/motel-pool/COVERZ.jpg" alt="Motel Pool — Covers"></div>
+    <div class="gallery-row"><img src="/images/motel-pool/cover-troimt.jpg" alt="Motel Pool — Tröimt"></div>
+    <div class="gallery-row"><img src="/images/motel-pool/kleine-cd.jpg" alt="Motel Pool — CD"></div>
   </div>
 
   <!-- BOTTOM BAR -->
